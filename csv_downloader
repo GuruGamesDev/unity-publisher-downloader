@@ -1,12 +1,12 @@
 (async () => {
-  // Date da modificare (AAAA-MM-GG, inclusive)
+  // Dates to edit (YYYY-MM-DD, inclusive)
   const START = '2026-01-01';
   const END   = '2026-07-28';
 
   const csrf = document.cookie.split(';').map(c=>c.trim()).find(c=>c.startsWith('_csrf='))?.split('=')[1];
-  if (!csrf) { alert('Token CSRF non trovato. Sei loggato su publisher.unity.com?'); return; }
+  if (!csrf) { alert('CSRF token not found. Are you logged in on publisher.unity.com?'); return; }
 
-  // Mappatura product_id -> product_name letta dalla tabella in pagina
+  // product_id -> product_name mapping read from the table on the page
   const NAMES = {};
   document.querySelectorAll('a[href*="assetstore.unity.com/packages/slug/"]').forEach(a => {
     const id = a.href.match(/slug\/(\d+)/)?.[1];
@@ -22,7 +22,7 @@
       headers:{'Content-Type':'application/json','Accept':'application/json','x-csrf-token':csrf},
       body: JSON.stringify({ start_date: day+'T00:00:00Z', end_date: addDays(day,1)+'T00:00:00Z', package_ids: [] })
     });
-    if (!r.ok) throw new Error('API '+r.status+' il giorno '+day);
+    if (!r.ok) throw new Error('API '+r.status+' on day '+day);
     return r.json();
   }
 
@@ -32,17 +32,17 @@
     const data = await dayData(day);
     for (const pid of Object.keys(data)) {
       const m = data[pid];
-      const hasActivity = FIELDS.some(f => (m[f]||0) !== 0);   // salta giorni/prodotti senza dati
+      const hasActivity = FIELDS.some(f => (m[f]||0) !== 0);   // skip days/products with no data
       if (!hasActivity) continue;
       rows.push([day, pid, NAMES[pid] || ('#'+pid), ...FIELDS.map(f => m[f] || 0)]);
     }
     day = addDays(day, 1);
-    if (++n % 30 === 0) console.log('Elaborati '+n+' giorni…');
+    if (++n % 30 === 0) console.log('Processed '+n+' days…');
   }
 
   const header = ['date','product_id','product_name','sales','revenue','gross','page_views','downloads','wishlisted','refunds','carted','quick_looks','chargebacks','free_obtained'];
-  const SEP = ';';                          // separatore colonna (italiano)
-  const decimalCols = new Set(['revenue','gross']);   // colonne con decimali -> virgola
+  const SEP = ';';                          // column separator (Italian locale)
+  const decimalCols = new Set(['revenue','gross']);   // columns with decimals -> comma
   const esc = (v, col) => {
     v = v == null ? '' : String(v);
     if (decimalCols.has(col)) v = v.replace('.', ',');   // 5.59 -> 5,59
@@ -57,5 +57,5 @@
   a.href = URL.createObjectURL(blob);
   a.download = `unity_analytics_${START}_${END}.csv`;
   a.click();
-  console.log(`✅ Fatto: ${rows.length} righe esportate.`);
+  console.log(`✅ Done: ${rows.length} rows exported.`);
 })();
