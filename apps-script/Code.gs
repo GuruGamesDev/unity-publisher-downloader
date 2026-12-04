@@ -764,8 +764,9 @@ function addCharts(dash, help, L) {
   // traffic as lines (left axis) + total sales as columns (right axis: a much smaller scale)
   dash.insertChart(size(dash.newChart().setChartType(Charts.ChartType.COMBO)
     .addRange(open(COL.traffic, 5)).setNumHeaders(1)
-    .setOption('seriesType', 'line')
-    .setOption('series', { 3: { type: 'bars', targetAxisIndex: 1 } })
+    // Sheets ignores `seriesType` for the first series of a combo: set every series explicitly
+    .setOption('series', { 0: { type: 'line' }, 1: { type: 'line' }, 2: { type: 'line' },
+      3: { type: 'bars', targetAxisIndex: 1 } })
     .setOption('vAxes', { 0: { format: '#,##0' }, 1: { format: '0' } }))
     .setPosition(L.trafficChart, 2, 0, 0).build());
 }
