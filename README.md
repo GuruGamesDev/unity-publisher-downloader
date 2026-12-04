@@ -31,17 +31,21 @@ flowchart LR
 ## Setup (≈10 minutes)
 
 ### 1. Google Sheet + Apps Script
-1. Create a new Google Sheet (or use your existing one).
-2. *Extensions → Apps Script*, replace the content of `Code.gs` with [`apps-script/Code.gs`](apps-script/Code.gs).
-   Optional: enable *Project Settings → Show "appsscript.json"* and paste [`apps-script/appsscript.json`](apps-script/appsscript.json).
-3. Reload the sheet. A **Unity Sync** menu appears.
-4. *Unity Sync → Setup sync token* — authorize the script and copy the token shown.
-5. In the Apps Script editor: *Deploy → New deployment → Web app*,
+1. **[Make a copy of the template sheet](https://docs.google.com/spreadsheets/d/1UZ2yYVaRSru8PzYcQBMd_aPcCUiepKdxN62LwoDemlk/copy)**
+   — it already contains the Apps Script and the (empty) dashboard.
+2. In your copy: *Unity Sync → Setup sync token* — authorize the script (Google shows an "unverified app"
+   warning for personal scripts: *Advanced → Go to Unity Publisher Sync*) and copy the token shown.
+3. *Extensions → Apps Script → Deploy → New deployment → Web app*,
    **Execute as: Me**, **Who has access: Anyone**. Copy the Web App URL (ends with `/exec`).
    ("Anyone" is required so the extension can call it without a Google login; every request is protected by the token.)
-6. *Unity Sync → Ricostruisci dashboard* to create the dashboard (once; it updates by itself afterwards).
 
-Coming from the legacy CSV workflow with yearly sheets (`2025_data`, …)? Run *Unity Sync → Migra fogli legacy → data*:
+<details><summary>Manual install in an existing sheet</summary>
+
+Paste [`apps-script/Code.gs`](apps-script/Code.gs) into *Extensions → Apps Script*, reload the sheet, then follow
+steps 2–3 and run *Unity Sync → Rebuild dashboard* once.
+</details>
+
+Coming from the legacy CSV workflow with yearly sheets (`2025_data`, …)? Run *Unity Sync → Migrate legacy sheets → data*:
 rows are copied and de-duplicated into `data`; legacy sheets are left untouched for you to check and delete.
 
 ### 2. Chrome extension

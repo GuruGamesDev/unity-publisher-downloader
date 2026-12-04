@@ -63,63 +63,63 @@ const H = {
 /** Rows of the 30-day metrics table in _dash (cols N:P: label, last 30, previous 30). */
 const MROW = { rev: 5, sales: 6, vis: 7, free: 8 };
 
-/** All user-facing Italian text lives here (translate this object to localize). */
+/** All user-facing text lives here (translate this object to localize). */
 const LABELS = {
-  menu: { title: 'Unity Sync', rebuild: 'Ricostruisci dashboard', migrate: 'Migra fogli legacy → data',
-    token: 'Setup sync token / mostra token', info: 'Info deploy web app' },
+  menu: { title: 'Unity Sync', rebuild: 'Rebuild dashboard', migrate: 'Migrate legacy sheets → data',
+    token: 'Setup sync token / show token', info: 'Web app deploy info' },
   title: 'Unity Asset Store · Dashboard',
-  updated: '"Dati fino al "dd/mm/yyyy',
-  months: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+  updated: '"Data through "yyyy-mm-dd',
+  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   cards: {
-    revTotal: 'Ricavi netti · totale', grossFmt: '"lordo "$#,##0.00',
-    ytd: 'Ricavi netti · gen–', ytdSub: '+0.0%" vs stesso periodo anno prima";-0.0%" vs stesso periodo anno prima"',
-    salesTotal: 'Vendite · totale', convSub: '0.00%" conversione visite→vendite"',
-    freeTotal: 'Prodotti gratuiti · ottenuti', freeSub: 'gratuito, dal lancio',
+    revTotal: 'Net revenue · all time', grossFmt: '"gross "$#,##0.00',
+    ytd: 'Net revenue · Jan–', ytdSub: '+0.0%" vs same period last year";-0.0%" vs same period last year"',
+    salesTotal: 'Sales · all time', convSub: '0.00%" visit→sale conversion"',
+    freeTotal: 'Free products · obtained', freeSub: 'free, since launch',
   },
   l30: {
-    title: 'Ultimi 30 giorni', from: '"dal "dd/mm/yyyy', to: '"al "dd/mm/yyyy',
-    rev: 'Ricavi netti · 30 giorni', sales: 'Vendite · 30 giorni', vis: 'Visite · 30 giorni (a pagamento)',
-    free: 'Free ottenuti · 30 giorni',
-    delta: '+0.0%" vs 30 giorni precedenti";-0.0%" vs 30 giorni precedenti"',
-    chart: 'Ricavi netti e visite giornaliere', topTitle: 'Top prodotti · ultimi 30 giorni',
-    topHead: ['Prodotto', 'Ricavi netti', 'Vendite', 'Visite', 'Conversione'],
-    seriesRev: 'Ricavi netti', seriesVis: 'Visite (prodotti a pagamento)',
+    title: 'Last 30 days', from: '"from "yyyy-mm-dd', to: '"to "yyyy-mm-dd',
+    rev: 'Net revenue · 30 days', sales: 'Sales · 30 days', vis: 'Visits · 30 days (paid products)',
+    free: 'Free obtained · 30 days',
+    delta: '+0.0%" vs previous 30 days";-0.0%" vs previous 30 days"',
+    chart: 'Daily net revenue and visits', topTitle: 'Top products · last 30 days',
+    topHead: ['Product', 'Net revenue', 'Sales', 'Visits', 'Conversion'],
+    seriesRev: 'Net revenue', seriesVis: 'Visits (paid products)',
   },
-  monthly: 'Ricavi netti mensili per prodotto',
-  traffic: 'Traffico mensile: visite pagina e download gratuiti',
-  trafficCols: ['Mese', 'Visite prodotti a pagamento', 'Visite prodotti gratuiti', 'Free ottenuti'],
-  products: 'Prodotti · totale periodo',
-  productHead: ['Prodotto', 'Ricavi netti', 'Quota ricavi', 'Vendite', 'Prezzo medio', 'Visite', 'Conversione',
-    'Wishlist', 'Carrello', 'Free ottenuti'],
-  years: 'Per anno',
-  yearHead: ['Anno', 'Mesi con dati', 'Ricavi netti', 'Vendite', 'Netto / mese', 'Visite prodotti a pagamento', 'Conversione'],
-  notesTitle: 'Note',
+  monthly: 'Monthly net revenue per product',
+  traffic: 'Monthly traffic: page visits, free downloads and sales',
+  trafficCols: ['Month', 'Visits · paid products', 'Visits · free products', 'Free obtained', 'Sales (right axis)'],
+  products: 'Products · all time',
+  productHead: ['Product', 'Net revenue', 'Revenue share', 'Sales', 'Avg. price', 'Visits', 'Conversion',
+    'Wishlist', 'Cart', 'Free obtained'],
+  years: 'By year',
+  yearHead: ['Year', 'Months with data', 'Net revenue', 'Sales', 'Net / month', 'Visits · paid products', 'Conversion'],
+  notesTitle: 'Notes',
   notes: [
-    'Ricavi netti = colonna revenue (dopo la quota dello store, ~70% del lordo). Valuta come da Publisher Portal.',
-    'Conversione = vendite / visite pagina, solo prodotti a pagamento. "downloads" non è usato: include i riscaricamenti.',
-    'I dati arrivano dall\'estensione Chrome (Unity Sync): tabelle e grafici si aggiornano da soli, senza ricostruire.',
-    'Prodotto gratuito = ricavi totali 0 e free ottenuti > 0 (rilevato automaticamente). Il grafico mensile mostra fino a 20 prodotti a pagamento.',
+    'Net revenue = "revenue" column (after the store share, ~70% of gross). Currency as in the Publisher Portal.',
+    'Conversion = sales / page visits, paid products only. "downloads" is not used: it includes re-downloads.',
+    'Data is pushed by the Chrome extension (Unity Publisher Sync): tables and charts update by themselves, no rebuild needed.',
+    'Free product = total revenue 0 and free obtained > 0 (detected automatically). The monthly chart shows up to 20 paid products.',
   ],
   help: {
-    data: ['mese', 'prodotto', 'vendite', 'ricavi', 'lordo', 'visite', 'wishlist', 'carrello', 'free', 'anno', 'gratuito', 'giorno'],
-    scalars: ['ultima data', 'ultimo mese', 'anno', 'inizio 30gg', 'inizio prec. 30gg', 'fine prec. 30gg'],
-    metrics: ['metrica', 'ultimi 30', 'precedenti 30', 'ricavi', 'vendite', 'visite a pagamento', 'free ottenuti'],
-    daily: ['data', 'giorno', 'Ricavi netti', 'Visite (prodotti a pagamento)'],
-    isFree: 'gratuito',
+    data: ['month', 'product', 'sales', 'revenue', 'gross', 'visits', 'wishlist', 'cart', 'free', 'year', 'is free', 'day'],
+    scalars: ['last date', 'last month', 'year', '30d start', 'prev. 30d start', 'prev. 30d end'],
+    metrics: ['metric', 'last 30', 'previous 30', 'revenue', 'sales', 'paid visits', 'free obtained'],
+    daily: ['date', 'day', 'Net revenue', 'Visits (paid products)'],
+    isFree: 'is free',
   },
   setup: {
     title: 'Unity Sync · token',
-    body: 'Copia questo token nelle opzioni dell\'estensione, insieme all\'URL della web app.',
-    steps: ['Estensioni > Apps Script > Deploy > Nuovo deployment > tipo "App web"',
-      'Esegui come: Me · Chi ha accesso: Chiunque',
-      'Copia l\'URL della web app (termina con /exec) nelle opzioni dell\'estensione',
-      'Dopo ogni modifica al codice: Deploy > Gestisci deployment > Modifica > Nuova versione'],
+    body: 'Copy this token into the extension options, together with the web app URL.',
+    steps: ['Extensions > Apps Script > Deploy > New deployment > type "Web app"',
+      'Execute as: Me · Who has access: Anyone',
+      'Copy the web app URL (ends with /exec) into the extension options',
+      'After any code change: Deploy > Manage deployments > Edit > New version'],
   },
   alerts: {
-    busy: 'Un altro processo sta scrivendo sul foglio. Riprova tra poco.',
-    migrated: (r) => `Fogli letti: ${r.sheets.join(', ') || 'nessuno'}\nRighe lette: ${r.read}\nRighe non valide: ${r.invalid}\n` +
-      `Duplicati: ${r.duplicates}\nInserite in "${DATA_SHEET}": ${r.inserted}\nGià presenti: ${r.alreadyPresent}\n\n` +
-      'I fogli legacy non sono stati eliminati: cancellali a mano dopo aver verificato.',
+    busy: 'Another process is writing to the sheet. Try again in a moment.',
+    migrated: (r) => `Sheets read: ${r.sheets.join(', ') || 'none'}\nRows read: ${r.read}\nInvalid rows: ${r.invalid}\n` +
+      `Duplicates: ${r.duplicates}\nInserted into "${DATA_SHEET}": ${r.inserted}\nAlready present: ${r.alreadyPresent}\n\n` +
+      'Legacy sheets were not deleted: remove them manually after checking.',
   },
 };
 
@@ -593,7 +593,7 @@ function writeHelper(help) {
   // scalars: last date, last month, year, 30-day windows
   const sc = (i) => at(COL.scalars, i);
   help.getRange(`${sc(0)}1:${sc(5)}1`).setValues([Hh.scalars]);
-  help.getRange(`${sc(0)}2:${sc(5)}2`).setFormulas([[`=MAX(${DATA_SHEET}!A2:A)`, `=YEAR(${H.last}2)&"-"&TEXT(MONTH(${H.last}2),"00")`,
+  help.getRange(`${sc(0)}2:${sc(5)}2`).setFormulas([[`=IF(COUNT(${DATA_SHEET}!A2:A),MAX(${DATA_SHEET}!A2:A),TODAY()-1)`, `=YEAR(${H.last}2)&"-"&TEXT(MONTH(${H.last}2),"00")`,
     `=YEAR(${H.last}2)`, `=${H.last}2-29`, `=${H.last}2-59`, `=${H.last}2-30`]]);
   help.getRange(`${sc(0)}2`).setNumberFormat('yyyy-mm-dd');
   help.getRange(`${sc(3)}2:${sc(5)}2`).setNumberFormat('yyyy-mm-dd');
@@ -614,16 +614,16 @@ function writeHelper(help) {
   help.getRange(`${d(0)}1:${d(3)}1`).setValues([Hh.daily]);
   help.getRange(`${d(0)}2`).setFormula(`=SEQUENCE(30,1,${H.l30From}2,1)`).setNumberFormat('yyyy-mm-dd');
   const days = `${d(0)}2:${d(0)}31`;
-  help.getRange(`${d(1)}2`).setFormula(`=ARRAYFORMULA(TEXT(DAY(${days}),"00")&"/"&TEXT(MONTH(${days}),"00"))`);
+  help.getRange(`${d(1)}2`).setFormula(`=ARRAYFORMULA(TEXT(MONTH(${days}),"00")&"-"&TEXT(DAY(${days}),"00"))`);
   // SUMIFS does not spill over an array criterion: MAP evaluates it once per day.
   help.getRange(`${d(2)}2`).setFormula(`=MAP(${days},LAMBDA(x,SUMIFS(${lr(H.rev)},${lr(H.day)},x)))`);
   help.getRange(`${d(3)}2`).setFormula(`=MAP(${days},LAMBDA(x,SUMIFS(${lr(H.vis)},${lr(H.day)},x${paid})))`);
 
-  // monthly traffic: paid visits, free-product visits, free obtained
-  const q = `ARRAYFORMULA({${lr('A')},IF(${lr(H.isFree)}=1,0,${lr(H.vis)}),IF(${lr(H.isFree)}=1,${lr(H.vis)},0),${lr(H.free)}})`;
+  // monthly traffic: paid visits, free-product visits, free obtained, total sales
+  const q = `ARRAYFORMULA({${lr('A')},IF(${lr(H.isFree)}=1,0,${lr(H.vis)}),IF(${lr(H.isFree)}=1,${lr(H.vis)},0),${lr(H.free)},${lr(H.sales)}})`;
   const t = LABELS.trafficCols;
-  help.getRange(`${at(COL.traffic, 0)}1`).setFormula(`=QUERY(${q},"select Col1,sum(Col2),sum(Col3),sum(Col4) where Col1 <> '' group by Col1 ` +
-    `label Col1 '${t[0]}',sum(Col2) '${t[1]}',sum(Col3) '${t[2]}',sum(Col4) '${t[3]}'",0)`);
+  help.getRange(`${at(COL.traffic, 0)}1`).setFormula(`=QUERY(${q},"select Col1,sum(Col2),sum(Col3),sum(Col4),sum(Col5) where Col1 <> '' group by Col1 ` +
+    `label Col1 '${t[0]}',sum(Col2) '${t[1]}',sum(Col3) '${t[2]}',sum(Col4) '${t[3]}',sum(Col5) '${t[4]}'",0)`);
 
   // totals per product (+ isFree flag), ordered by revenue
   help.getRange(`${H.tName}1`).setFormula(`=QUERY(A1:I,"select B,sum(D),sum(C),sum(E),sum(F),sum(G),sum(H),sum(I) where B <> '' group by B order by sum(D) desc, sum(I) desc",1)`);
@@ -761,7 +761,13 @@ function addCharts(dash, help, L) {
     .setOption('vAxis', { format: '$#,##0' }))
     .setPosition(L.monthChart, 2, 0, 0).build());
 
-  dash.insertChart(size(dash.newChart().asLineChart().addRange(open(COL.traffic, 4)).setNumHeaders(1))
+  // traffic as lines (left axis) + total sales as columns (right axis: a much smaller scale)
+  dash.insertChart(size(dash.newChart().setChartType(Charts.ChartType.COMBO)
+    .addRange(open(COL.traffic, 5)).setNumHeaders(1)
+    // Sheets ignores `seriesType` for the first series of a combo: set every series explicitly
+    .setOption('series', { 0: { type: 'line' }, 1: { type: 'line' }, 2: { type: 'line' },
+      3: { type: 'bars', targetAxisIndex: 1 } })
+    .setOption('vAxes', { 0: { format: '#,##0' }, 1: { format: '0' } }))
     .setPosition(L.trafficChart, 2, 0, 0).build());
 }
 
