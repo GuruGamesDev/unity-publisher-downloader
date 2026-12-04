@@ -39,9 +39,9 @@ flowchart LR
 5. In the Apps Script editor: *Deploy → New deployment → Web app*,
    **Execute as: Me**, **Who has access: Anyone**. Copy the Web App URL (ends with `/exec`).
    ("Anyone" is required so the extension can call it without a Google login; every request is protected by the token.)
-6. *Unity Sync → Ricostruisci dashboard* to create the dashboard (once; it updates by itself afterwards).
+6. *Unity Sync → Rebuild dashboard* to create the dashboard (once; it updates by itself afterwards).
 
-Coming from the legacy CSV workflow with yearly sheets (`2025_data`, …)? Run *Unity Sync → Migra fogli legacy → data*:
+Coming from the legacy CSV workflow with yearly sheets (`2025_data`, …)? Run *Unity Sync → Migrate legacy sheets → data*:
 rows are copied and de-duplicated into `data`; legacy sheets are left untouched for you to check and delete.
 
 ### 2. Chrome extension
