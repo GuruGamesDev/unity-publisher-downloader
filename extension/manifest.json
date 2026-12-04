@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Unity Publisher Sync",
+  "version": "2.0.0",
+  "description": "Syncs your Unity Asset Store publisher analytics to your own Google Sheet, automatically once a day.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Unity Publisher Sync",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["storage", "cookies", "scripting"],
+  "host_permissions": [
+    "https://publisher.unity.com/*",
+    "https://assetstore.unity.com/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://docs.google.com/spreadsheets/*"
+  ]
+}

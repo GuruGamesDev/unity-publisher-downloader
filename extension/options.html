@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Unity Publisher Sync - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Unity Publisher Sync</h1>
+
+    <section>
+      <h2>Connection</h2>
+      <label for="url">Web App URL</label>
+      <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+      <label for="token">Token</label>
+      <div class="row">
+        <input id="token" type="password" autocomplete="off" spellcheck="false">
+        <button id="toggle" type="button">Show</button>
+      </div>
+      <div class="row">
+        <button id="test" class="primary">Save &amp; test connection</button>
+        <button id="sync">Sync now</button>
+      </div>
+      <p id="testResult" class="status" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Status</h2>
+      <dl>
+        <dt>Last sync</dt><dd id="lastSync">-</dd>
+        <dt>Last result</dt><dd id="lastResult">-</dd>
+        <dt>Last error</dt><dd id="lastError">-</dd>
+        <dt>Spreadsheet</dt><dd id="sheet">-</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>First-time setup</h2>
+      <ol>
+        <li>Copy the Google Sheet template and deploy its Apps Script as a Web App ("Execute as: Me", access "Anyone").</li>
+        <li>In the sheet, run the menu "Unity Sync" &rarr; "Setup sync token" and copy the token.</li>
+        <li>Paste the Web App URL and the token above, then click "Save &amp; test connection".</li>
+        <li>Stay logged in to <a href="https://publisher.unity.com/" target="_blank" rel="noopener">publisher.unity.com</a>; the first sync imports your full history.</li>
+      </ol>
+      <p>Details: <a href="https://github.com/GuruGamesDev/unity-publisher-downloader#readme" target="_blank" rel="noopener">README</a>.</p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
