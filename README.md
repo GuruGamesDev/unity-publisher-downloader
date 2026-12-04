@@ -28,7 +28,7 @@ flowchart LR
 - **At most once a day**: triggered when Chrome starts and when you open your sheet. Manual "Sync now" is always available.
 - **Passive status**: the toolbar badge shows `SET` (not configured), `…` (syncing) or `!` (error, e.g. not logged in to the portal).
 
-## Setup (≈10 minutes)
+## Setup
 
 ### 1. Google Sheet + Apps Script
 1. **[Make a copy of the template sheet](https://docs.google.com/spreadsheets/d/1UZ2yYVaRSru8PzYcQBMd_aPcCUiepKdxN62LwoDemlk/copy)**
