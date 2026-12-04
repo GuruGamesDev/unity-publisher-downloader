@@ -593,7 +593,7 @@ function writeHelper(help) {
   // scalars: last date, last month, year, 30-day windows
   const sc = (i) => at(COL.scalars, i);
   help.getRange(`${sc(0)}1:${sc(5)}1`).setValues([Hh.scalars]);
-  help.getRange(`${sc(0)}2:${sc(5)}2`).setFormulas([[`=MAX(${DATA_SHEET}!A2:A)`, `=YEAR(${H.last}2)&"-"&TEXT(MONTH(${H.last}2),"00")`,
+  help.getRange(`${sc(0)}2:${sc(5)}2`).setFormulas([[`=IF(COUNT(${DATA_SHEET}!A2:A),MAX(${DATA_SHEET}!A2:A),TODAY()-1)`, `=YEAR(${H.last}2)&"-"&TEXT(MONTH(${H.last}2),"00")`,
     `=YEAR(${H.last}2)`, `=${H.last}2-29`, `=${H.last}2-59`, `=${H.last}2-30`]]);
   help.getRange(`${sc(0)}2`).setNumberFormat('yyyy-mm-dd');
   help.getRange(`${sc(3)}2:${sc(5)}2`).setNumberFormat('yyyy-mm-dd');
