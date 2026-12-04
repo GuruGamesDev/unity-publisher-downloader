@@ -327,7 +327,8 @@ function safeEqual(a, b) {
 
 /** Date -> 'yyyy-MM-dd' in the spreadsheet time zone, memoized per instant. */
 function makeDateFormatter(ss) {
-  const tz = ss.getSpreadsheetTimeZone();
+  // getSpreadsheetTimeZone() can be empty on old sheets: fall back to the script time zone.
+  const tz = String(ss.getSpreadsheetTimeZone() || Session.getScriptTimeZone() || 'Etc/UTC');
   const cache = new Map();
   return (d) => {
     const t = d.getTime();
@@ -614,8 +615,9 @@ function writeHelper(help) {
   help.getRange(`${d(0)}2`).setFormula(`=SEQUENCE(30,1,${H.l30From}2,1)`).setNumberFormat('yyyy-mm-dd');
   const days = `${d(0)}2:${d(0)}31`;
   help.getRange(`${d(1)}2`).setFormula(`=ARRAYFORMULA(TEXT(DAY(${days}),"00")&"/"&TEXT(MONTH(${days}),"00"))`);
-  help.getRange(`${d(2)}2`).setFormula(`=ARRAYFORMULA(SUMIFS(${lr(H.rev)},${lr(H.day)},${days}))`);
-  help.getRange(`${d(3)}2`).setFormula(`=ARRAYFORMULA(SUMIFS(${lr(H.vis)},${lr(H.day)},${days}${paid}))`);
+  // SUMIFS does not spill over an array criterion: MAP evaluates it once per day.
+  help.getRange(`${d(2)}2`).setFormula(`=MAP(${days},LAMBDA(x,SUMIFS(${lr(H.rev)},${lr(H.day)},x)))`);
+  help.getRange(`${d(3)}2`).setFormula(`=MAP(${days},LAMBDA(x,SUMIFS(${lr(H.vis)},${lr(H.day)},x${paid})))`);
 
   // monthly traffic: paid visits, free-product visits, free obtained
   const q = `ARRAYFORMULA({${lr('A')},IF(${lr(H.isFree)}=1,0,${lr(H.vis)}),IF(${lr(H.isFree)}=1,${lr(H.vis)},0),${lr(H.free)}})`;
